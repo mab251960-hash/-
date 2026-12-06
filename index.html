@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>قائد النسور | الدكتور محمد منصور</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f6fb;--surface:#ffffff;--ink:#1b2a41;--muted:#5b6b82;--line:#d9e2ee;
+  --primary:#2f5d9e;--primary-dark:#21457a;--soft:#e8f0fb;--soft2:#d5e3f7;
+  --ok:#2a7a57;--okbg:#e4f3ec;--bad:#b3433e;--badbg:#fbebea;
+  --shadow:0 6px 22px rgba(33,69,122,.10);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  background:radial-gradient(900px 460px at 50% 0%,#d9e7f9 0%,transparent 72%),var(--bg);
+  color:var(--ink);
+  font-family:"Cairo",system-ui,sans-serif;font-weight:400;font-size:17px;line-height:1.9;
+  padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);
+}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+.screen{min-height:100%;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 22px}
+.screen.on{display:flex}
+
+/* landing */
+#home.on{height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:0;overflow:hidden;padding:12px 22px 16px}
+.frame{width:min(560px,100%);padding:0}
+#home .frame{margin:auto 0}
+.avatar{--av:min(96px,13vh);display:block;flex:none;width:var(--av);height:var(--av);margin:0 auto min(16px,2.2vh);border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 0 0 4px var(--soft2),var(--shadow);background:var(--soft)}
+h1{font-family:"Cairo",sans-serif;font-weight:800;margin:0;font-size:clamp(46px,min(16vw,12vh),92px);line-height:1.25;color:var(--primary-dark)}
+.doc{margin:4px 0 0;font-size:clamp(18px,4.4vw,22px);font-weight:600;color:var(--ink)}
+.slogan{margin:6px 0 0;font-size:clamp(18px,4.6vw,22px);font-weight:500;color:var(--primary);line-height:1.6}
+.rule{width:56px;height:3px;border-radius:2px;background:var(--soft2);margin:min(24px,3vh) auto}
+.sub{margin:0 0 min(30px,4vh);color:var(--muted);font-size:16.5px}
+.start{font-weight:700;font-size:19px;cursor:pointer;color:#fff;background:var(--primary);border:0;padding:14px 58px;border-radius:999px;box-shadow:0 10px 24px rgba(47,93,158,.28);transition:transform .2s,background .2s}
+.start:hover{background:var(--primary-dark);transform:translateY(-2px)}
+.foot{width:min(560px,100%);margin-top:12px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:nowrap;justify-content:center;align-items:center;gap:clamp(8px,2.5vw,12px)}
+.foot a{display:inline-flex;align-items:center;color:var(--ink);text-decoration:none;font-weight:500;font-size:clamp(13px,3.6vw,16px);letter-spacing:.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.foot a:hover{color:var(--primary)}
+.ic{width:21px;height:21px;fill:var(--primary);flex:none}
+.ic .s{fill:none;stroke:var(--primary);stroke-width:1.6;stroke-linejoin:round}
+.sep{width:1px;height:18px;background:var(--line)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#home.on .frame{animation:rise .8s ease both}
+@media (prefers-reduced-motion:reduce){#home.on .frame{animation:none}.start{transition:none}}
+
+/* exam + chooser pages */
+#exam.on,#choose.on{display:block;justify-content:flex-start;align-items:stretch;text-align:start;padding:24px 18px 64px}
+.ex-wrap{width:min(760px,100%);margin:0 auto}
+.ex-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 6px}
+.ex-title{font-weight:800;font-size:clamp(23px,5.6vw,30px);color:var(--primary-dark);margin:0;line-height:1.5}
+.back{font-weight:600;font-size:15px;cursor:pointer;color:var(--primary-dark);background:var(--surface);border:1px solid var(--line);padding:7px 20px;border-radius:999px}
+.back:hover{border-color:var(--primary);background:var(--soft)}
+.ex-meta{color:var(--muted);font-size:15px;margin:2px 0 0}
+.ex-intro{color:var(--muted);font-size:16.5px;margin:10px 0 0;line-height:2}
+.ex-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:22px 0 0}
+.ex-tab{text-align:start;cursor:pointer;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 20px;line-height:1.7;box-shadow:var(--shadow);transition:border-color .15s,transform .15s}
+.ex-tab span{display:block;font-weight:800;font-size:23px;color:var(--primary-dark)}
+.ex-tab small{display:block;font-size:15px;color:var(--muted)}
+.ex-tab:hover{border-color:var(--primary);transform:translateY(-2px)}
+.ex-total{color:var(--primary-dark);font-weight:700;font-size:16.5px;margin:16px 0 0}
+
+.ex-sec{display:none;margin:22px 0 0}
+.ex-sec.cur{display:block}
+.ex-sec-label{color:var(--primary);font-size:14px;font-weight:600;margin:0}
+.ex-sec-head{font-weight:800;font-size:clamp(21px,5vw,26px);color:var(--ink);margin:2px 0 6px;line-height:1.6}
+.ex-sec-intro{color:var(--muted);font-size:16px;margin:0 0 14px}
+.ex-passage{background:var(--surface);border:1px solid var(--line);border-right:5px solid var(--primary);border-radius:14px;padding:18px 20px;margin:0 0 12px;box-shadow:var(--shadow);max-height:44vh;overflow:auto;-webkit-overflow-scrolling:touch}
+.ex-passage h3{font-weight:700;font-size:19px;color:var(--primary-dark);margin:0 0 10px}
+.ex-passage p{margin:0 0 10px;font-family:"Noto Naskh Arabic","Cairo",serif;font-size:19.5px;line-height:2.15;color:var(--ink)}
+.ex-passage p:last-child{margin-bottom:0}
+
+.ex-q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 12px;box-shadow:var(--shadow)}
+.ex-q.hide{display:none}
+.ex-qt{display:flex;gap:10px;margin:0 0 14px;font-size:18px;font-weight:700;color:var(--ink);line-height:1.9}
+.ex-qn{flex:none;width:30px;height:30px;margin-top:4px;border-radius:50%;background:var(--soft);display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--primary-dark)}
+.ex-opts{display:grid;gap:9px}
+.ex-opt{display:flex;align-items:flex-start;gap:12px;width:100%;min-height:48px;padding:11px 14px;text-align:start;font-size:16.5px;font-weight:500;line-height:1.8;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;cursor:pointer;transition:background .15s,border-color .15s}
+.ex-opt:hover{background:var(--soft);border-color:var(--primary)}
+.ex-ol{flex:none;width:28px;height:28px;margin-top:2px;border-radius:50%;background:var(--soft);display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--primary-dark)}
+.ex-ot{flex:1 1 auto}
+.ex-om{flex:none;font-weight:800;margin-top:2px;font-size:18px}
+.ex-opt.right{border-color:var(--ok);background:var(--okbg)}
+.ex-opt.right .ex-ol{background:var(--ok);color:#fff}
+.ex-opt.right .ex-om{color:var(--ok)}
+.ex-opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.ex-opt.wrong .ex-ol{background:var(--bad);color:#fff}
+.ex-opt.wrong .ex-om{color:var(--bad)}
+.ex-q.locked .ex-opt{cursor:default}
+.ex-q.locked .ex-opt:not(.right):not(.wrong):hover{background:var(--surface);border-color:var(--line)}
+.ex-q.locked .ex-opt.right:hover{background:var(--okbg);border-color:var(--ok)}
+.ex-q.locked .ex-opt.wrong:hover{background:var(--badbg);border-color:var(--bad)}
+.ex-st{margin:12px 0 0;padding:10px 14px;border-radius:10px;font-size:15.5px;font-weight:600}
+.ex-st.ok{background:var(--okbg);color:var(--ok)}
+.ex-st.no{background:var(--badbg);color:var(--bad)}
+
+.ex-nav{margin:6px 0 0}
+.ex-prog{color:var(--muted);font-size:15px;font-weight:500;margin:0 0 6px}
+.ex-bar{height:6px;background:var(--soft2);border-radius:3px;overflow:hidden}
+.ex-bar i{display:block;height:100%;width:0;background:var(--primary);border-radius:3px;transition:width .25s}
+.ex-actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+.ex-btn{font-size:16.5px;font-weight:700;cursor:pointer;color:#fff;background:var(--primary);border:1.5px solid var(--primary);padding:11px 30px;border-radius:999px}
+.ex-btn:hover{background:var(--primary-dark);border-color:var(--primary-dark)}
+.ex-btn.ghost{background:var(--surface);color:var(--primary-dark);border-color:var(--line)}
+.ex-btn.ghost:hover{border-color:var(--primary);background:var(--soft)}
+.ex-btn[disabled]{opacity:.4;cursor:default;pointer-events:none}
+.ex-fin[hidden]{display:none}
+.ex-result{background:var(--soft);border:1px solid var(--soft2);border-radius:14px;padding:20px;margin:16px 0 0}
+.ex-score{font-weight:800;font-size:38px;color:var(--primary-dark);margin:0;line-height:1.4}
+.ex-score-line{color:var(--ink);font-size:16.5px;margin:6px 0 0}
+.ex-foot{margin:28px 0 0;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;line-height:2}
+.ex-foot span[dir="ltr"]{white-space:nowrap}
+@media (max-width:420px){.ex-q{padding:14px}.ex-qt{font-size:17px}.ex-passage{padding:14px 16px}}
+</style>
+</head>
+<body>
+
+<main class="screen on" id="home">
+  <div class="frame">
+    <img class="avatar" src="data:image/jpeg;base64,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" alt="الدكتور محمد منصور">
+    <h1>قائد النسور</h1>
+    <p class="doc">الدكتور محمد منصور</p>
+    <p class="slogan">الامتحان كأنك تراه</p>
+    <div class="rule"></div>
+    <p class="sub">اختبار اللغة العربية: قطع قراءة وأسئلة</p>
+    <button class="start" id="start">ابدأ الاختبار</button>
+  </div>
+  <footer class="foot">
+    <a class="ico" href="https://wa.me/971568150123" target="_blank" rel="noopener" aria-label="واتساب"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9.2 8.2c-.4 2.9 3.6 6.9 6.6 6.4l.8-1.6-2-1-.9.7a4 4 0 0 1-1.9-1.9l.7-.9-1-2z"/></svg></a>
+    <a class="ico" href="tel:+971568150123" aria-label="اتصال"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11 11 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z"/></svg></a>
+    <a class="num" href="tel:+971568150123" dir="ltr">+971 56 815 0123</a>
+  </footer>
+</main>
+
+<section class="screen" id="choose">
+<div class="ex-wrap">
+<div class="ex-top"><h2 class="ex-title">امتحان اللغة العربية</h2><button class="back" id="back-home" type="button">رجوع</button></div>
+<p class="ex-meta">60 درجة · 20 سؤال · ساعة واحدة</p>
+<p class="ex-intro">قطعتان: قصة «ورشة الجد» ونص «مسبار الأمل». اختر القطعة التي تريد أن تبدأ بها، وستفتح لك في صفحة مستقلة، وتجيب فيها عن سؤال واحد في كل مرة، ويظهر لك الصحيح من الخطأ فور اختيارك.</p>
+<div class="ex-tabs">
+<button type="button" class="ex-tab"><span>القطعة الأولى</span><small>قصة «ورشة الجد» · 0 / 10</small></button>
+<button type="button" class="ex-tab"><span>القطعة الثانية</span><small>نص «مسبار الأمل» · 0 / 10</small></button>
+</div>
+<p class="ex-total" id="ex-total">درجتك حتى الآن: 0 من 60</p>
+</div>
+</section>
+
+<section class="screen" id="exam">
+<div class="ex-wrap">
+<div class="ex-top"><h2 class="ex-title">امتحان اللغة العربية</h2><button class="back" id="back" type="button">القطع</button></div>
+<section class="ex-sec">
+<p class="ex-sec-label">القسم الأول · 30 درجة</p>
+<h3 class="ex-sec-head">النص السردي: ورشة الجد</h3>
+<p class="ex-sec-intro">اقرأ القصة الآتية، ثم أجب عن الأسئلة من الأول إلى العاشر باختيار الإجابة الصحيحة، ولكل سؤال ثلاث درجات.</p>
+<div class="ex-passage">
+<h3>ورشة الجد</h3>
+<p>في صباح شتوي بارد، وقف خالد أمام باب الورشة القديمة على شاطئ عجمان، يحمل في يده المفتاح الذي تركه له جده قبل رحيله بأسابيع. كان الباب الخشبي قد تقشّر طلاؤه، وصدئت مفصلاته، فلم ينفتح إلا بعد أن دفعه خالد بكتفه مرتين.</p>
+<p>قبل ثلاثة أيام، زاره رجل أنيق يحمل حقيبة جلدية، وعرض عليه مبلغا كبيرا لشراء أرض الورشة؛ ليقيم عليها مقهى حديثا يطل على البحر. قال الرجل وهو يبتسم: «الخشب القديم لا يطعم أحدا يا بني، والمستقبل لا ينتظر المترددين». يومها لم يجب خالد، لكنه وعده بالرد قبل نهاية الأسبوع.</p>
+<p>دخل خالد الورشة، فاستقبلته رائحة الخشب المنقوع بملح البحر، وكأن الجدران ما زالت تحفظ أنفاس جده. كانت هياكل القوارب الصغيرة مصفوفة على الجانبين كأضلاع حوت نائم، والأدوات معلقة في أماكنها كما تركها صاحبها. اقترب من الطاولة الكبيرة في صدر المكان، فوجد عليها دفترا أزرق باهت الغلاف، مربوطا بخيط من حبال السفن.</p>
+<p>جلس على صندوق خشبي، وفك الخيط بأصابع مرتجفة. لم يكن الدفتر سجلا للحسابات كما ظن، بل كان يضم رسوما دقيقة لقوارب صنعها جده منذ خمسين عاما، وتحت كل رسم اسم البحار الذي اشتراه، وحكاية قصيرة عن رحلته. وفي الصفحة الأخيرة، كتب الجد بخط مائل: «يا خالد، القارب لا يصنع بالمطرقة وحدها، بل بالصبر. وهذه الورشة ليست جدرانا، إنها ذاكرة رجال عاشوا مع البحر. فإن بعتها فلا تتبع الذاكرة».</p>
+<p>أغلق خالد الدفتر، وظل صامتا طويلا يتأمل ضوء الشمس وهو يتسلل من شقوق السقف، ويرسم على الأرض خطوطا ذهبية كأنها مجاديف من نور. ثم أخرج هاتفه، واتصل بالرجل الأنيق، وقال بصوت هادئ ثابت: «شكرا لعرضك، لكن الورشة ليست للبيع».</p>
+<p>في نهاية ذلك الشهر، رمم خالد الباب الخشبي بيديه، وعلق فوقه لوحة صغيرة كتب عليها: «ورشة الجد – هنا نتعلم صناعة القوارب». وصار يدعو أصدقاءه كل يوم جمعة؛ ليتعلموا معه ما خطه جده في الدفتر، صفحة بعد صفحة. وحين أنزلوا أول قارب صنعوه معا إلى الماء، شعر خالد أن جده يقف بينهم، يبتسم كعادته، ويقول: «الصبر يا ولدي... الصبر».</p>
+</div>
+<div class="ex-q" data-q="1">
+<p class="ex-qt"><span class="ex-qn">1</span><span>الحدث المحوري الذي غير مسار القصة هو:</span></p>
+<div class="ex-opts" role="group">
+<button type="button" class="ex-opt" data-q="1" data-i="0" data-a="1"><span class="ex-ol">أ</span><span class="ex-ot">ترميم خالد الباب الخشبي بيديه.</span></button>
+<button type="button" class="ex-opt" data-q="1" data-i="1" data-a="1"><span class="ex-ol">ب</span><span class="ex-ot">عثور خالد على دفتر جده وقراءته وصيته.</span></button>
+<button type="button" class="ex-opt" data-q="1" data-i="2" data-a="1"><span class="ex-ol">ج</span><span class="ex-ot">دعوة خالد أصدقاءه كل يوم جمعة.</span></button>
+<button type="button" class="ex-opt" data-q="1" data-i="3" data-a="1"><span class="ex-ol">د</span><span class="ex-ot">دفع خالد باب الورشة بكتفه مرتين.</span></button>
+</div>
+</div>
+<div class="ex-q" data-q="2">
+<p class="ex-qt"><span class="ex-qn">2</span><span>ما الذي عرضه الرجل الأنيق على خالد؟</span></p>
+<div class="ex-opts" role="group">
+<button type="button" class="ex-opt" data-q="2" data-i="0" data-a="0"><span class="ex-ol">أ</span><span class="ex-ot">شراء أرض الورشة لإقامة مقهى حديث عليها.</span></button>
+<button type="button" class="ex-opt" data-q="2" data-i="1" data-a="0"><span class="ex-ol">ب</span><span class="ex-ot">شراء القوارب القديمة لعرضها في متحف.</span></button>
+<button type="button" class="ex-opt" data-q="2" data-i="2" data-a="0"><span class="ex-ol">ج</span><span class="ex-ot">مشاركته في ترميم الورشة وتطويرها.</span></button>
+<button type="button" class="ex-opt" data-q="2" data-i="3" data-a="0"><span class="ex-ol">د</span><span class="ex-ot">العمل في مقهى يطل على البحر.</span></button>
+</div>
+</div>
+<div class="ex-q" data-q="3">
+<p class="ex-qt"><span class="ex-qn">3</span><span>أي الأحداث الآتية وقع أولا؟</span></p>
+<div class="ex-opts" role="group">
+<button type="button" class="ex-opt" data-q="3" data-i="0" data-a="3"><span class="ex-ol">أ</span><span class="ex-ot">اتصال خالد بالرجل الأنيق.</span></button>
+<button type="button" class="ex-opt" data-q="3" data-i="1" data-a="3"><span class="ex-ol">ب</span><span class="ex-ot">عثور خالد على الدفتر الأزرق.</span></button>
+<button type="button" class="ex-opt" data-q="3" data-i="2" data-a="3"><span class="ex-ol">ج</span><span class="ex-ot">تعليق اللوحة فوق باب الورشة.</span></button>
+<button type="button" class="ex-opt" data-q="3" data-i="3" data-a="3"><span class="ex-ol">د</span><span class="ex-ot">زيارة الرجل الأنيق لخالد.</span></button>
+</div>
+</div>
+<div class="ex-q" data-q="4">
+<p class="ex-qt"><span class="ex-qn">4</span><span>ماذا وجد خالد تحت كل رسم في الدفتر؟</span></p>
+<div class="ex-opts" role="group">
+<button type="button" class="ex-opt" data-q="4" data-i="0" data-a="2"><span class="ex-ol">أ</span><span class="ex-ot">ثمن القارب وتاريخ بيعه.</span></button>
+<button type="button" class="ex-opt" data-q="4" data-i="1" data-a="2"><span class="ex-ol">ب</span><span class="ex-ot">أسماء الأدوات التي صنع بها القارب.</span></button>
+<button type="button" class="ex-opt" data-q="4" data-i="2" data-a="2"><span class="ex-ol">ج</span><span class="ex-ot">اسم البحار الذي اشتراه وحكاية قصيرة عن رحلته.</span></button>
+<button type="button" class="ex-opt" data-q="4" data-i="3" data-a="2"><span class="ex-ol">د</span><span class="ex-ot">نصيحة من الجد عن الصبر.</span></button>
+</div>
+</div>
+<div class="ex-q" data-q="5">
+<p class="ex-qt"><span class="ex-qn">5</span><span>الحدث الذي أسهم في إنهاء حالة الصراع لدى خالد هو:</span></p>
+<div class="ex-opts" role="group">
+<button type="button" class="ex-opt" data-q="5" data-i="0" data-a="0"><span class="ex-ol">أ</span><span class="ex-ot">اتصاله بالرجل الأنيق ورفضه بيع الورشة.</span></button>
+<button type="button" class="ex-opt" data-q="5" data-i="1" data-a="0"><span class="ex-ol">ب</span><span class="ex-ot">دخوله الورشة صباحا.</span></button>
+<button type="button" class="ex-opt" data-q="5" data-i="2" data-a="0"><span class="ex-ol">ج</span><span class="ex-ot">تأمله ضوء الشمس المتسلل من السقف.</span></button>
+<button type="button" class="ex-opt" data-q="5" data-i="3" data-a="0"><span class="ex-ol">د</span><span class="ex-ot">إنزال أول قارب إلى الماء.</span></button>
+</div>
+</div>
+<div class="ex-q" data-q="6">
+<p class="ex-qt"><span class="ex-qn">6</span><span>نستنتج من رفض خالد للعرض المالي الكبير أنه يتصف بـ:</span></p>
+<div class="ex-opts" role="group">
+<button type="button" class="ex-opt" data-q="6" data-i="0" data-a="3"><span class="ex-ol">أ</span><span class="ex-ot">التسرع وعدم التفكير في العواقب.</span></button>
+<button type="button" class="ex-opt" data-q="6" data-i="1" data-a="3"><span class="ex-ol">ب</span><span class="ex-ot">العناد والتمسك بالرأي.</span></button>
+<button type="button" class="ex-opt" data-q="6" data-i="2" data-a="3"><span class="ex-ol">ج</span><span class="ex-ot">الطمع في عرض أفضل.</span></button>
+<button type="button" class="ex-opt" data-q="6" data-i="3" data-a="3"><span class="ex-ol">د</span><span class="ex-ot">الوفاء والاعتزاز بإرث الأجداد.</span></button>
+</div>
+</div>
+<div class="ex-q" data-q="7">
+<p class="ex-qt"><span class="ex-qn">7</span><span>فك خالد الخيط «بأصابع مرتجفة»؛ لأنه كان:</span></p>
+<div class="ex-opts" role="group">
+<button type="button" class="ex-opt" data-q="7" data-i="0" data-a="1"><span class="ex-ol">أ</span><span class="ex-ot">يشعر بالبرد الشديد في صباح شتوي.</span></button>
+<button type="button" class="ex-opt" data-q="7" data-i="1" data-a="1"><span class="ex-ol">ب</span><span class="ex-ot">متأثرا تملؤه الرهبة والحنين إلى جده.</span></button>
+<button type="button" class="ex-opt" data-q="7" data-i="2" data-a="1"><span class="ex-ol">ج</span><span class="ex-ot">خائفا من الرجل الأنيق.</span></button>
+<button type="button" class="ex-opt" data-q="7" data-i="3" data-a="1"><span class="ex-ol">د</span><span class="ex-ot">متعبا من دفع الباب الثقيل.</span></button>
+</div>
+</div>
+<div class="ex-q" data-q="8">
+<p class="ex-qt"><span class="ex-qn">8</span><span>دلالة عبارة «فإن بعتها فلا تتبع الذاكرة» في سياق القصة:</span></p>
+<div class="ex-opts" role="group">
+<button type="button" class="ex-opt" data-q="8" data-i="0" data-a="2"><span class="ex-ol">أ</span><span class="ex-ot">الدعوة إلى بيع الورشة بأعلى سعر.</span></button>
+<button type="button" class="ex-opt" data-q="8" data-i="1" data-a="2"><span class="ex-ol">ب</span><span class="ex-ot">التحذير من نسيان مكان الدفتر.</span></button>
+<button type="button" class="ex-opt" data-q="8" data-i="2" data-a="2"><span class="ex-ol">ج</span><span class="ex-ot">الحرص على قيمة الماضي وتراث الأجداد مهما تغيرت الظروف.</span></button>
+<button type="button" class="ex-opt" data-q="8" data-i="3" data-a="2"><span class="ex-ol">د</span><span class="ex-ot">الحث على كتابة المذكرات اليومية.</span></button>
+</div>
+</div>
+<div class="ex-q" data-q="9">
+<p class="ex-qt"><span class="ex-qn">9</span><span>المقتطف الذي لم يتضمن صورة بيانية هو:</span></p>
+<div class="ex-opts" role="group">
+<button type="button" class="ex-opt" data-q="9" data-i="0" data-a="3"><span class="ex-ol">أ</span><span class="ex-ot">«مصفوفة على الجانبين كأضلاع حوت نائم».</span></button>
+<button type="button" class="ex-opt" data-q="9" data-i="1" data-a="3"><span class="ex-ol">ب</span><span class="ex-ot">«وكأن الجدران ما زالت تحفظ أنفاس جده».</span></button>
+<button type="button" class="ex-opt" data-q="9" data-i="2" data-a="3"><span class="ex-ol">ج</span><span class="ex-ot">«خطوطا ذهبية كأنها مجاديف من نور».</span></button>
+<button type="button" class="ex-opt" data-q="9" data-i="3" data-a="3"><span class="ex-ol">د</span><span class="ex-ot">«جلس على صندوق خشبي، وفك الخيط».</span></button>
+</div>
+</div>
+<div class="ex-q" data-q="10">
+<p class="ex-qt"><span class="ex-qn">10</span><span>نوع خبر المبتدأ (القارب) في قول الجد: «القارب لا يصنع بالمطرقة وحدها» هو:</span></p>
+<div class="ex-opts" role="group">
+<button type="button" class="ex-opt" data-q="10" data-i="0" data-a="2"><span class="ex-ol">أ</span><span class="ex-ot">مفرد.</span></button>
+<button type="button" class="ex-opt" data-q="10" data-i="1" data-a="2"><span class="ex-ol">ب</span><span class="ex-ot">جملة اسمية.</span></button>
+<button type="button" class="ex-opt" data-q="10" data-i="2" data-a="2"><span class="ex-ol">ج</span><span class="ex-ot">جملة فعلية.</span></button>
+<button type="button" class="ex-opt" data-q="10" data-i="3" data-a="2"><span class="ex-ol">د</span><span class="ex-ot">شبه جملة.</span></button>
+</div>
+</div>
+</section>
+<section class="ex-sec">
+<p class="ex-sec-label">القسم الثاني · 30 درجة</p>
+<h3 class="ex-sec-head">النص المعلوماتي: مسبار الأمل</h3>
+<p class="ex-sec-intro">اقرأ النص الآتي، ثم أجب عن الأسئلة من الحادي عشر إلى العشرين باختيار الإجابة الصحيحة، ولكل سؤال ثلاث درجات.</p>
+<div class="ex-passage">
+<h3>مسبار الأمل: رحلة عربية إلى الكوكب الأحمر</h3>
+<p>لم يكن غزو الفضاء في العقود الماضية حلما مستحيلا، لكنه ظل حكرا على دول قليلة امتلكت المال والخبرة معا. غير أن دولة الإمارات العربية المتحدة آمنت بأن المعرفة لا تشترى جاهزة، بل تبنى بالعقول، فأعلنت في يوليو 2014 عزمها إرسال مسبار لاستكشاف كوكب المريخ، ليكون أول مهمة عربية إلى كوكب آخر.</p>
+<p>انطلق «مسبار الأمل» في العشرين من يوليو 2020 من مركز تانيغاشيما الفضائي في اليابان، وقطع رحلة استمرت نحو سبعة أشهر، حتى دخل مدار المريخ بنجاح في التاسع من فبراير 2021، لتصبح الإمارات من الدول القليلة التي بلغت مدار الكوكب الأحمر من المحاولة الأولى.</p>
+<p>ولا تكمن أهمية المسبار في وصوله فحسب، بل في المهمة العلمية التي يؤديها؛ إذ يدرس الغلاف الجوي للمريخ، وهو طبقة الغازات المحيطة بالكوكب، ويرصد تغيرات الطقس فيه على مدار اليوم وعلى امتداد الفصول. ويتخذ المسبار مدارا إهليلجيا – أي بيضاوي الشكل – يتيح له مراقبة الكوكب من زوايا مختلفة وفي أوقات متعددة من اليوم.</p>
+<p>ويحمل المسبار ثلاثة أجهزة علمية: كاميرا لالتقاط صور عالية الدقة، ومقياسا طيفيا بالأشعة تحت الحمراء، وآخر بالأشعة فوق البنفسجية. والمقياس الطيفي جهاز يحلل الضوء الصادر عن الأجسام إلى أطواله الموجية المختلفة؛ ليكشف عن مكوناتها ودرجات حرارتها.</p>
+<p>وقد صمم المسبار وبناه فريق من المهندسين الإماراتيين الشباب، بالتعاون مع جامعات ومراكز بحثية عالمية، فاكتسبوا خبرات نادرة في وقت قياسي، وكان للمرأة الإماراتية حضور بارز في هذا الفريق.</p>
+<p>ومن اللافت أن القائمين على المشروع لم يحتكروا ما جمعه المسبار من بيانات، بل أتاحوها مجانا للعلماء والباحثين في أنحاء العالم؛ إيمانا بأن العلم إرث إنساني مشترك، وأن قيمته تتضاعف كلما اتسعت دائرة المنتفعين به.</p>
+<p>إن مسبار الأمل لم يكن مجرد آلة تدور حول كوكب بعيد، بل كان رسالة إلى الشباب العربي مفادها أن المستحيل كلمة نسبية، وأن الأمم التي تستثمر في العقول قادرة على أن تصنع لنفسها مكانا بين النجوم.</p>
+</div>
+<div class="ex-q" data-q="11">
+<p class="ex-qt"><span class="ex-qn">11</span><span>الفكرة الرئيسة للنص هي:</span></p>
+<div class="ex-opts" role="group">
+<button type="button" class="ex-opt" data-q="11" data-i="0" data-a="0"><span class="ex-ol">أ</span><span class="ex-ot">نجاح الإمارات في مهمة مسبار الأمل إنجازا علميا يجسد الاستثمار في العقول.</span></button>
+<button type="button" class="ex-opt" data-q="11" data-i="1" data-a="0"><span class="ex-ol">ب</span><span class="ex-ot">صعوبة الوصول إلى المريخ وكثرة المحاولات الفاشلة.</span></button>
+<button type="button" class="ex-opt" data-q="11" data-i="2" data-a="0"><span class="ex-ol">ج</span><span class="ex-ot">وصف الأجهزة العلمية التي يحملها المسبار.</span></button>
+<button type="button" class="ex-opt" data-q="11" data-i="3" data-a="0"><span class="ex-ol">د</span><span class="ex-ot">التعاون بين اليابان والإمارات في مجال الفضاء.</span></button>
+</div>
+</div>
+<div class="ex-q" data-q="12">
+<p class="ex-qt"><span class="ex-qn">12</span><span>العبارة الصحيحة وفق ما ورد في النص هي:</span></p>
+<div class="ex-opts" role="group">
+<button type="button" class="ex-opt" data-q="12" data-i="0" data-a="1"><span class="ex-ol">أ</span><span class="ex-ot">انطلق مسبار الأمل من أرض دولة الإمارات.</span></button>
+<button type="button" class="ex-opt" data-q="12" data-i="1" data-a="1"><span class="ex-ol">ب</span><span class="ex-ot">يدرس المسبار الغلاف الجوي للمريخ ويرصد تغيرات طقسه.</span></button>
+<button type="button" class="ex-opt" data-q="12" data-i="2" data-a="1"><span class="ex-ol">ج</span><span class="ex-ot">احتفظ القائمون على المشروع بالبيانات لأنفسهم.</span></button>
+<button type="button" class="ex-opt" data-q="12" data-i="3" data-a="1"><span class="ex-ol">د</span><span class="ex-ot">صمم المسبار فريق أجنبي بالكامل.</span></button>
+</div>
+</div>
+<div class="ex-q" data-q="13">
+<p class="ex-qt"><span class="ex-qn">13</span><span>كم جهازا علميا يحمل مسبار الأمل؟</span></p>
+<div class="ex-opts" role="group">
+<button type="button" class="ex-opt" data-q="13" data-i="0" data-a="3"><span class="ex-ol">أ</span><span class="ex-ot">جهازا واحدا.</span></button>
+<button type="button" class="ex-opt" data-q="13" data-i="1" data-a="3"><span class="ex-ol">ب</span><span class="ex-ot">جهازين.</span></button>
+<button type="button" class="ex-opt" data-q="13" data-i="2" data-a="3"><span class="ex-ol">ج</span><span class="ex-ot">أربعة أجهزة.</span></button>
+<button type="button" class="ex-opt" data-q="13" data-i="3" data-a="3"><span class="ex-ol">د</span><span class="ex-ot">ثلاثة أجهزة.</span></button>
+</div>
+</div>
+<div class="ex-q" data-q="14">
+<p class="ex-qt"><span class="ex-qn">14</span><span>دلالة عبارة «المستحيل كلمة نسبية» في سياقها هي:</span></p>
+<div class="ex-opts" role="group">
+<button type="button" class="ex-opt" data-q="14" data-i="0" data-a="2"><span class="ex-ol">أ</span><span class="ex-ot">أن بعض الأهداف لا يمكن تحقيقها أبدا.</span></button>
+<button type="button" class="ex-opt" data-q="14" data-i="1" data-a="2"><span class="ex-ol">ب</span><span class="ex-ot">أن الكلمات تختلف معانيها من لغة إلى أخرى.</span></button>
+<button type="button" class="ex-opt" data-q="14" data-i="2" data-a="2"><span class="ex-ol">ج</span><span class="ex-ot">أن ما يبدو مستحيلا يمكن تحقيقه بالعلم والإرادة.</span></button>
+<button type="button" class="ex-opt" data-q="14" data-i="3" data-a="2"><span class="ex-ol">د</span><span class="ex-ot">أن الوصول إلى الفضاء أمر سهل.</span></button>
+</div>
+</div>
+<div class="ex-q" data-q="15">
+<p class="ex-qt"><span class="ex-qn">15</span><span>من أين انطلق مسبار الأمل؟</span></p>
+<div class="ex-opts" role="group">
+<button type="button" class="ex-opt" data-q="15" data-i="0" data-a="1"><span class="ex-ol">أ</span><span class="ex-ot">من مركز محمد بن راشد للفضاء في دبي.</span></button>
+<button type="button" class="ex-opt" data-q="15" data-i="1" data-a="1"><span class="ex-ol">ب</span><span class="ex-ot">من مركز تانيغاشيما الفضائي في اليابان.</span></button>
+<button type="button" class="ex-opt" data-q="15" data-i="2" data-a="1"><span class="ex-ol">ج</span><span class="ex-ot">من قاعدة فضائية في الولايات المتحدة.</span></button>
+<button type="button" class="ex-opt" data-q="15" data-i="3" data-a="1"><span class="ex-ol">د</span><span class="ex-ot">من مدار كوكب المريخ.</span></button>
+</div>
+</div>
+<div class="ex-q" data-q="16">
+<p class="ex-qt"><span class="ex-qn">16</span><span>ضد كلمة (يحتكروا) في سياق النص هو:</span></p>
+<div class="ex-opts" role="group">
+<button type="button" class="ex-opt" data-q="16" data-i="0" data-a="2"><span class="ex-ol">أ</span><span class="ex-ot">يجمعوا.</span></button>
+<button type="button" class="ex-opt" data-q="16" data-i="1" data-a="2"><span class="ex-ol">ب</span><span class="ex-ot">يخفوا.</span></button>
+<button type="button" class="ex-opt" data-q="16" data-i="2" data-a="2"><span class="ex-ol">ج</span><span class="ex-ot">يتيحوا.</span></button>
+<button type="button" class="ex-opt" data-q="16" data-i="3" data-a="2"><span class="ex-ol">د</span><span class="ex-ot">يمنعوا.</span></button>
+</div>
+</div>
+<div class="ex-q" data-q="17">
+<p class="ex-qt"><span class="ex-qn">17</span><span>لماذا اتخذ المسبار مدارا إهليلجيا؟</span></p>
+<div class="ex-opts" role="group">
+<button type="button" class="ex-opt" data-q="17" data-i="0" data-a="0"><span class="ex-ol">أ</span><span class="ex-ot">ليراقب الكوكب من زوايا مختلفة وفي أوقات متعددة من اليوم.</span></button>
+<button type="button" class="ex-opt" data-q="17" data-i="1" data-a="0"><span class="ex-ol">ب</span><span class="ex-ot">ليختصر مدة الرحلة إلى المريخ.</span></button>
+<button type="button" class="ex-opt" data-q="17" data-i="2" data-a="0"><span class="ex-ol">ج</span><span class="ex-ot">ليهبط على سطح المريخ بأمان.</span></button>
+<button type="button" class="ex-opt" data-q="17" data-i="3" data-a="0"><span class="ex-ol">د</span><span class="ex-ot">ليوفر الوقود اللازم للعودة إلى الأرض.</span></button>
+</div>
+</div>
+<div class="ex-q" data-q="18">
+<p class="ex-qt"><span class="ex-qn">18</span><span>الوظيفة النحوية لكلمة (حكرا) في قوله: «ظل حكرا على دول قليلة» هي:</span></p>
+<div class="ex-opts" role="group">
+<button type="button" class="ex-opt" data-q="18" data-i="0" data-a="3"><span class="ex-ol">أ</span><span class="ex-ot">مفعول به منصوب.</span></button>
+<button type="button" class="ex-opt" data-q="18" data-i="1" data-a="3"><span class="ex-ol">ب</span><span class="ex-ot">حال منصوبة.</span></button>
+<button type="button" class="ex-opt" data-q="18" data-i="2" data-a="3"><span class="ex-ol">ج</span><span class="ex-ot">اسم ظل مرفوع.</span></button>
+<button type="button" class="ex-opt" data-q="18" data-i="3" data-a="3"><span class="ex-ol">د</span><span class="ex-ot">خبر ظل منصوب.</span></button>
+</div>
+</div>
+<div class="ex-q" data-q="19">
+<p class="ex-qt"><span class="ex-qn">19</span><span>العبارة التي تصف مفهوم مصطلح «المقياس الطيفي» هي:</span></p>
+<div class="ex-opts" role="group">
+<button type="button" class="ex-opt" data-q="19" data-i="0" data-a="1"><span class="ex-ol">أ</span><span class="ex-ot">طبقة الغازات المحيطة بالكوكب.</span></button>
+<button type="button" class="ex-opt" data-q="19" data-i="1" data-a="1"><span class="ex-ol">ب</span><span class="ex-ot">جهاز يحلل الضوء إلى أطواله الموجية ليكشف مكونات الأجسام ودرجات حرارتها.</span></button>
+<button type="button" class="ex-opt" data-q="19" data-i="2" data-a="1"><span class="ex-ol">ج</span><span class="ex-ot">مسار بيضاوي الشكل يدور فيه المسبار حول الكوكب.</span></button>
+<button type="button" class="ex-opt" data-q="19" data-i="3" data-a="1"><span class="ex-ol">د</span><span class="ex-ot">كاميرا لالتقاط صور عالية الدقة.</span></button>
+</div>
+</div>
+<div class="ex-q" data-q="20">
+<p class="ex-qt"><span class="ex-qn">20</span><span>متى دخل مسبار الأمل مدار كوكب المريخ؟</span></p>
+<div class="ex-opts" role="group">
+<button type="button" class="ex-opt" data-q="20" data-i="0" data-a="2"><span class="ex-ol">أ</span><span class="ex-ot">في 20 يوليو 2020.</span></button>
+<button type="button" class="ex-opt" data-q="20" data-i="1" data-a="2"><span class="ex-ol">ب</span><span class="ex-ot">في يوليو 2014.</span></button>
+<button type="button" class="ex-opt" data-q="20" data-i="2" data-a="2"><span class="ex-ol">ج</span><span class="ex-ot">في 9 فبراير 2021.</span></button>
+<button type="button" class="ex-opt" data-q="20" data-i="3" data-a="2"><span class="ex-ol">د</span><span class="ex-ot">في 9 فبراير 2020.</span></button>
+</div>
+</div>
+</section>
+<p class="ex-foot">للأسئلة والملاحظات، راسل المعلّم على واتساب: <span dir="ltr">+971 56 815 0123</span><br>الأسئلة والعبارات منقولة من ورقة الامتحان الأصلية للفصل الأول من العام الدراسي 2026-2027. التصحيح في هذه الصفحة آلي على ما تختاره هنا، ودرجتك عند المعلّم تبقى على الورقة.</p>
+</div>
+</section>
+
+<script>
+(function(){
+  var home=document.getElementById("home"),exam=document.getElementById("exam");
+  var choose=document.getElementById("choose");
+  var BASE=location.pathname+location.search;
+  document.getElementById("start").onclick=function(){location.hash="#choose"};
+  document.getElementById("back").onclick=function(){history.back()};
+  document.getElementById("back-home").onclick=function(){history.back()};
+
+  var LET=["أ","ب","ج","د"],MARKS=3,NAMES=["قصة «ورشة الجد»","نص «مسبار الأمل»"],ORD=["الأولى","الثانية"];
+  var secs=[].slice.call(document.querySelectorAll(".ex-sec"));
+  var tabs=[].slice.call(document.querySelectorAll(".ex-tab"));
+  var totalEl=document.getElementById("ex-total");
+  var S=secs.map(function(sec){return{sec:sec,qs:[].slice.call(sec.querySelectorAll(".ex-q")),i:0,ans:{},done:false}});
+
+  function keyOf(q){return q.getAttribute("data-q")}
+  function ansOf(q){return +q.querySelector(".ex-opt").getAttribute("data-a")}
+  function score(st){var c=0;st.qs.forEach(function(q){if(st.ans[keyOf(q)]===ansOf(q))c++});return c}
+  function count(st){return Object.keys(st.ans).length}
+
+  function renderQ(st,qEl){
+    var a=ansOf(qEl),ch=st.ans[keyOf(qEl)],has=ch!==undefined;
+    qEl.classList.toggle("locked",has);
+    [].forEach.call(qEl.querySelectorAll(".ex-opt"),function(b){
+      var i=+b.getAttribute("data-i"),m=b.querySelector(".ex-om");
+      if(m)m.remove();
+      b.className="ex-opt";
+      if(has){
+        if(i===a){b.classList.add("right");b.insertAdjacentHTML("beforeend",'<span class="ex-om">✓</span>')}
+        else if(i===ch){b.classList.add("wrong");b.insertAdjacentHTML("beforeend",'<span class="ex-om">✕</span>')}
+      }
+    });
+    var st2=qEl.querySelector(".ex-st");
+    if(!has){if(st2)st2.remove();return}
+    if(!st2){st2=document.createElement("p");qEl.appendChild(st2)}
+    st2.className="ex-st "+(ch===a?"ok":"no");
+    st2.textContent=ch===a?"إجابة صحيحة، ثلاث درجات.":"إجابة غير صحيحة. الإجابة الصحيحة: "+LET[a]+".";
+  }
+
+  function sync(){
+    var tot=0,max=0;
+    S.forEach(function(st,si){
+      tot+=score(st)*MARKS;max+=st.qs.length*MARKS;
+      tabs[si].querySelector("small").textContent=NAMES[si]+" · "+count(st)+" / "+st.qs.length;
+    });
+    totalEl.textContent="درجتك حتى الآن: "+tot+" من "+max;
+  }
+
+  function go(si,n){
+    var st=S[si];
+    n=Math.max(0,Math.min(st.qs.length-1,n));st.i=n;
+    st.qs.forEach(function(q,j){q.classList.toggle("hide",j!==n);renderQ(st,q)});
+    var nav=st.sec.querySelector(".ex-nav"),q=st.qs[n];
+    var has=st.ans[keyOf(q)]!==undefined,last=n===st.qs.length-1;
+    nav.querySelector(".ex-prog").textContent="السؤال "+(n+1)+" من "+st.qs.length;
+    nav.querySelector(".ex-bar i").style.width=((n+1)/st.qs.length*100)+"%";
+    nav.querySelector(".prev").disabled=n===0;
+    var nx=nav.querySelector(".next");
+    nx.disabled=!has;
+    nx.textContent=last?"إنهاء القطعة":"السؤال التالي";
+    nav.querySelector(".ex-fin").hidden=!st.done;
+    sync();
+  }
+
+  function finish(si){
+    var st=S[si],c=score(st),o=1-si,fin=st.sec.querySelector(".ex-fin");
+    st.done=true;
+    var both=S[o].done?'<p class="ex-score-line">مجموعك في القطعتين: '+((c+score(S[o]))*MARKS)+' من '+((st.qs.length+S[o].qs.length)*MARKS)+'.</p>':'';
+    fin.innerHTML='<div class="ex-result"><p class="ex-score">'+(c*MARKS)+' من '+(st.qs.length*MARKS)+'</p>'+
+      '<p class="ex-score-line">أجبت إجابة صحيحة عن '+c+' من '+st.qs.length+' أسئلة.</p>'+both+
+      '<div class="ex-actions"><button type="button" class="ex-btn" data-act="other">انتقل إلى القطعة '+ORD[o]+'</button>'+
+      '<button type="button" class="ex-btn ghost" data-act="redo">أعد هذه القطعة</button></div></div>';
+    go(si,st.i);
+    fin.scrollIntoView({block:"center",behavior:"smooth"});
+  }
+
+  function screen(el){
+    [home,choose,exam].forEach(function(x){x.classList.toggle("on",x===el)});
+    window.scrollTo(0,0);
+  }
+  function route(){
+    var h=location.hash.replace("#","");
+    if(h==="choose"){screen(choose);return}
+    if(h==="p1"||h==="p2"){
+      var si=h==="p1"?0:1;
+      secs.forEach(function(s,j){s.classList.toggle("cur",j===si)});
+      go(si,S[si].i);
+      screen(exam);return;
+    }
+    screen(home);
+  }
+  window.addEventListener("hashchange",route);
+  window.addEventListener("popstate",route);
+
+  secs.forEach(function(sec,si){
+    var nav=document.createElement("div");
+    nav.className="ex-nav";
+    nav.innerHTML='<p class="ex-prog"></p><div class="ex-bar"><i></i></div>'+
+      '<div class="ex-actions"><button type="button" class="ex-btn ghost prev">السؤال السابق</button><button type="button" class="ex-btn next">السؤال التالي</button></div>'+
+      '<div class="ex-fin" hidden></div>';
+    sec.appendChild(nav);
+    nav.querySelector(".prev").onclick=function(){go(si,S[si].i-1)};
+    nav.querySelector(".next").onclick=function(){
+      var st=S[si];
+      if(st.i<st.qs.length-1){go(si,st.i+1);st.qs[st.i].scrollIntoView({block:"start",behavior:"smooth"})}
+      else finish(si);
+    };
+    nav.querySelector(".ex-fin").addEventListener("click",function(e){
+      var b=e.target.closest("button");if(!b)return;
+      if(b.getAttribute("data-act")==="other")location.replace(BASE+"#p"+(2-si));
+      if(b.getAttribute("data-act")==="redo"){var st=S[si];st.ans={};st.i=0;st.done=false;nav.querySelector(".ex-fin").innerHTML="";go(si,0);window.scrollTo({top:0,behavior:"smooth"})}
+    });
+  });
+
+  [].forEach.call(document.querySelectorAll(".ex-opt"),function(b){
+    b.addEventListener("click",function(){
+      var qEl=b.closest(".ex-q"),si=secs.indexOf(qEl.closest(".ex-sec")),st=S[si],k=keyOf(qEl);
+      if(st.ans[k]!==undefined)return;
+      st.ans[k]=+b.getAttribute("data-i");
+      go(si,st.i);
+      var e=qEl.querySelector(".ex-st");
+      if(e)e.scrollIntoView({block:"nearest",behavior:"smooth"});
+    });
+  });
+
+  tabs.forEach(function(t,si){t.onclick=function(){location.hash="#p"+(si+1)}});
+  sync();
+
+  /* if the page is opened or refreshed on an inner screen, rebuild the history behind it,
+     so the phone back button always goes to the previous page of the site */
+  (function(){
+    var h=location.hash.replace("#","");
+    if(h==="choose"||h==="p1"||h==="p2"){
+      history.replaceState(null,"",BASE);
+      history.pushState(null,"",BASE+"#choose");
+      if(h!=="choose")history.pushState(null,"",BASE+"#"+h);
+    }
+    route();
+  })();
+})();
+</script>
+</body>
+</html>
